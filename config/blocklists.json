@@ -1,0 +1,17 @@
+{
+  "suspicious_domains": [
+    "telemetry.microsoft.com",
+    "analytics.google.com",
+    "tracking.example.com"
+  ],
+  "suspicious_ips": [
+    "192.0.2.0/24",
+    "198.51.100.0/24"
+  ],
+  "high_risk_ports": [4444, 5555, 6666, 31337],
+  "known_telemetry_servers": {
+    "TikTok": ["*.tiktokv.com", "*.musical.ly"],
+    "Facebook": ["graph.facebook.com", "*.facebook.com/tr"],
+    "Amazon": ["device-metrics-*.amazon.com"]
+  }
+}

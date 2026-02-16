@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  sentinel-monitor:
+    build: .
+    container_name: sentinel_monitor
+    network_mode: host
+    privileged: true
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env
+    restart: unless-stopped
+    command: python -m sentinel_shield.main
+
+  sentinel-api:
+    build: .
+    container_name: sentinel_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env
+    restart: unless-stopped
+    command: python -m sentinel_shield.api.server
